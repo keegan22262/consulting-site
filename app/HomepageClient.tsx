@@ -492,14 +492,13 @@ function DifferentiatorsSection() {
     <section className="relative bg-[var(--color-paper)]">
       <div className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center gap-10 px-6 py-[clamp(64px,8vw,96px)] sm:gap-20 sm:px-16">
         <div className="flex min-w-[min(340px,100%)] flex-[48_1_0%] flex-col gap-6">
-        <div className="text-[13px] font-bold uppercase tracking-[.14em] text-eyebrow">Why Rill Singh</div>
+          <div className="text-[13px] font-bold uppercase tracking-[.14em] text-eyebrow">Why Rill Singh</div>
           <h2 className="font-[var(--font-heading)] text-[clamp(2.25rem,1.5rem+3vw,4rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-navy-darkest">
             Built to advise. Structured to deliver.
           </h2>
           <p className="max-w-[44ch] text-[17px] leading-[1.75] text-[#37424F]">
-            We bring institutional-grade rigor and on-the-ground judgment to every engagement —
-            advising governments, investors, and enterprises across ten disciplines and eleven
-            sectors, and measuring ourselves by what actually changes.
+            We bring careful analysis and on-the-ground judgment to every engagement, helping
+            SMEs and growing businesses make sound decisions and follow them through.
           </p>
           <div className="mt-2">
             <Link
@@ -559,6 +558,7 @@ function DifferentiatorsSection() {
     </section>
   );
 }
+
 
 /* ── SECTION 3 — SERVICE CLUSTERS ── */
 function ServiceClustersSection() {
@@ -1039,7 +1039,7 @@ function CtaBandSection() {
         <div className="flex flex-none flex-col gap-[22px] px-6 py-[clamp(56px,7vw,88px)] sm:px-16 md:w-[44%] md:justify-center md:px-16">
           <div className="text-[13px] font-bold uppercase tracking-[.14em] text-sage">Get in touch</div>
           <h2 className="font-[var(--font-heading)] text-[clamp(2.25rem,1.6rem+2.6vw,3.25rem)] font-semibold leading-[1.14] tracking-[-0.01em] text-navy-darkest">
-            Let&apos;s discuss what&apos;s next for your institution.
+            Let&apos;s discuss what&apos;s next for your business.
           </h2>
           <p className="max-w-[40ch] text-[17px] leading-[1.65] text-[#37424F]">
             A first conversation is free of charge — and free of theatre.
