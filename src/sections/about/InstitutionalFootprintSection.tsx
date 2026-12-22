@@ -1,13 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { INDUSTRIES as SECTORS } from "@/src/sections/industries/data";
 import ScrollReveal from "@/components-v2/ui/ScrollReveal";
 import { useScrollReveal } from "@/components-v2/foundation/useScrollReveal";
 
-const INDUSTRIES = [
-  "Financial Services", "Technology", "Energy", "Healthcare", "Public Sector",
-  "Real Estate", "Manufacturing", "Education", "Media", "Logistics", "Professional Services",
-];
+const INDUSTRIES = SECTORS.map((sector) => sector.title);
 
 export default function InstitutionalFootprintSection() {
   const labelReveal = useScrollReveal({ direction: "left", delay: 100, distance: 30, duration: 800 });
@@ -22,7 +20,7 @@ export default function InstitutionalFootprintSection() {
           <div className="w-full lg:w-1/2">
             <span
               ref={labelReveal.ref as React.RefObject<HTMLSpanElement>}
-              className="block text-[12px] uppercase tracking-[4px] mb-3"
+              className="block text-[13px] font-bold uppercase tracking-[.14em] mb-3"
               style={{ fontFamily: "var(--font-dm-sans), 'DM Sans', sans-serif", color: "#5483B3", ...labelReveal.style }}
             >
               INSTITUTIONAL REACH
@@ -30,7 +28,7 @@ export default function InstitutionalFootprintSection() {
             <h2
               ref={headingReveal.ref as React.RefObject<HTMLHeadingElement>}
               className="text-[34px] mb-5"
-              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif", fontWeight: 400, color: "#021024", ...headingReveal.style }}
+              style={{ fontFamily: "var(--font-heading)", fontWeight: 600, color: "#021024", ...headingReveal.style }}
             >
               Institutional Footprint.
             </h2>
