@@ -153,37 +153,28 @@ export default function SiteHeader() {
   const isMobileViewport = hasMounted && (bp === "mobile" || bp === "tablet");
 
   const hamburgerClassName =
-    "inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-navy-darkest shadow-lg ring-1 ring-black/10 transition-transform duration-120 ease-[cubic-bezier(0.25,0.1,0.25,1)] hover:scale-[1.03]";
+    "pointer-events-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-navy-darkest shadow-lg ring-1 ring-black/10 transition-transform duration-120 ease-[cubic-bezier(0.25,0.1,0.25,1)] hover:scale-[1.03]";
 
   return (
     <>
       <nav
         aria-label="Primary navigation"
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          (!isHomepage && isSolid) || menuOpen ? "bg-[var(--color-paper)] shadow-sm" : "bg-transparent"
-        }`}
-        style={{
-          borderBottom: (!isHomepage && isSolid) || menuOpen ? "1px solid rgba(2,16,36,.08)" : "1px solid transparent",
-        }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-transparent"
       >
         <div className="mx-auto flex h-[clamp(64px,56px+2.222vw,88px)] w-full max-w-7xl items-center justify-between px-6 lg:px-8">
           <Link
             href="/"
             aria-label="Rill Singh Limited"
-            className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--a700]"
+            className="pointer-events-auto flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--a700]"
             onClick={() => setMenuOpen(false)}
           >
             <Image
-              src={
-                isSolid || menuOpen
-                  ? "/images/logo/Lockup_Horizontal_White.png"
-                  : "/images/logo/Lockup_Horizontal_Navy.png"
-              }
+              src="/images/logo/Lockup_Horizontal_White.png"
               alt="Rill Singh Limited"
               width={1800}
               height={560}
               priority
-              className="h-8 w-auto sm:h-9"
+              className="h-8 w-auto drop-shadow-[0_0_6px_#fff] sm:h-9"
             />
           </Link>
 
