@@ -54,7 +54,7 @@ const DIFFERENTIATORS = [
 ] as const;
 
 /* ── Hero copy ── */
-const HERO_HEADLINE = "Institutional Advisory, built for Growth, Transformation, and Execution.";
+const HERO_HEADLINE = "Strategy, finance and compliance advice for growing businesses in Africa";
 const HERO_ANSWER_WORDS = [
   "We", "advise", "across", "ten", "disciplines", "and", "eleven", "sectors", "pairing",
   "institutional", "rigor", "with", "judgment", "that", "holds", "up", "on", "the", "ground.",
@@ -196,6 +196,10 @@ function HeroHeadline({ text }: { text: string }) {
   );
 }
 
+// To use a photo, put it in public/images and set e.g. "/images/hero.jpg"
+const HERO_PHOTO: string = "";
+const SHOW_JIBU: boolean = false;
+
 function HeroSection() {
   const reducedMotion = useReducedMotionPreference();
   const [videoPlaying, setVideoPlaying] = useState(true);
@@ -216,23 +220,21 @@ function HeroSection() {
   return (
     <section data-homepage-hero className="relative overflow-hidden bg-white">
       <div className="mx-auto w-full max-w-[72rem] px-6 pb-4 pt-[clamp(80px,10vw,140px)] text-center sm:px-16">
-        <div
+        <h1
           className="text-[clamp(1.9rem,1.3rem+2vw,3.25rem)] font-bold leading-[1.15] tracking-[0.02em] text-[#477256]"
           style={reducedMotion ? undefined : { opacity: 0, animation: "rs-fade-up 700ms ease forwards", animationDelay: "120ms" }}
         >
-          Pan-African
-          <br />
-          Institutional Advisory
-        </div>
+                    Welcome to Rill Singh
+        </h1>
       </div>
 
       <div
         className="relative overflow-hidden rounded-3xl bg-[linear-gradient(155deg,#0B355E_0%,#021024_78%)] p-6 md:aspect-[16/9] md:max-h-[90vh] md:p-0"
         style={{ width: "calc(100vw - 40px)", maxWidth: "calc(100vw - 40px)", margin: "0 auto" }}
       >
-          {reducedMotion ? (
+          {HERO_PHOTO || reducedMotion ? (
             <img
-              src="/videos/earth-poster.jpg"
+              src={encodeURI(HERO_PHOTO || "/videos/earth-poster.jpg")}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover object-center"
@@ -260,14 +262,14 @@ function HeroSection() {
 
           <DiamondMotif left="78%" top="26%" size="100%" tone="paper" />
 
-          <h1 className="relative z-[4] pt-[clamp(16px,2vw,24px)] font-[var(--font-heading)] text-[clamp(1.7rem,1.1rem+1.6vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-white md:absolute md:left-[5%] md:top-[8%] md:max-w-[38%]">
+          <p className="relative z-[4] pt-[clamp(16px,2vw,24px)] font-[var(--font-heading)] text-[clamp(1.7rem,1.1rem+1.6vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.01em] text-white md:absolute md:left-[5%] md:top-[8%] md:max-w-[38%]">
             <HeroHeadline text={HERO_HEADLINE} />
-          </h1>
+          </p>
 
           <div className="relative z-[4] mt-8 flex w-full flex-col gap-3 rounded-3xl bg-[#F7F6F2] p-[clamp(16px,1.6vw,22px)] md:absolute md:bottom-[5%] md:left-[5%] md:mt-0 md:w-[42%]">
             <p className="text-[clamp(13px,0.4vw+11px,15px)] leading-[1.5] text-[#052659]">
-              We advise governments, investors, and enterprises across ten disciplines and eleven
-              sectors with rigor board expectations and ground truth execution demands.
+              We help SMEs plan their next stage of growth, strengthen their finances and meet
+              regulatory requirements.
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
@@ -285,9 +287,9 @@ function HeroSection() {
             </div>
           </div>
 
-          <JibuChat />
+          {SHOW_JIBU && <JibuChat />}
 
-          {!reducedMotion && (
+          {!reducedMotion && !HERO_PHOTO && (
             <button
               type="button"
               onClick={toggleVideo}
@@ -300,7 +302,7 @@ function HeroSection() {
         </div>
     </section>
   );
-}
+} 
 
 function ThinkingDots() {
   return (
@@ -489,7 +491,7 @@ function DifferentiatorsSection() {
   return (
     <section className="relative bg-[var(--color-paper)]">
       <div className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center gap-10 px-6 py-[clamp(64px,8vw,96px)] sm:gap-20 sm:px-16">
-        <div className="flex min-w-[340px] flex-[48_1_0%] flex-col gap-6">
+        <div className="flex min-w-[min(340px,100%)] flex-[48_1_0%] flex-col gap-6">
         <div className="text-[13px] font-bold uppercase tracking-[.14em] text-eyebrow">Why Rill Singh</div>
           <h2 className="font-[var(--font-heading)] text-[clamp(2.25rem,1.5rem+3vw,4rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-navy-darkest">
             Built to advise. Structured to deliver.
@@ -509,8 +511,8 @@ function DifferentiatorsSection() {
           </div>
         </div>
 
-        <div className="min-w-[360px] flex-[52_1_0%]">
-          <div className="relative aspect-[4/3] min-h-[320px] w-full overflow-hidden rounded-3xl bg-navy-darkest shadow-[0_24px_64px_-24px_rgba(2,16,36,.4)]">
+        <div className="min-w-[min(360px,100%)] flex-[52_1_0%]">
+          <div className="relative min-h-[440px] w-full overflow-hidden rounded-3xl bg-navy-darkest shadow-[0_24px_64px_-24px_rgba(2,16,36,.4)] sm:aspect-[4/3] sm:min-h-[320px]">
             <div className="absolute inset-0 bg-[linear-gradient(165deg,#021024_0%,#052659_100%)]" />
             <div
               aria-hidden="true"
@@ -558,9 +560,7 @@ function DifferentiatorsSection() {
   );
 }
 
-/* ════════════════════════════════════════════════════════════════════
-   SECTION 3 — SERVICE CLUSTERS
-════════════════════════════════════════════════════════════════════ */
+/* ── SECTION 3 — SERVICE CLUSTERS ── */
 function ServiceClustersSection() {
   const cardCopy = (clusterId: string) => {
     const items = SERVICES.filter((s) => s.cluster === clusterId).slice(0, 3);
@@ -632,16 +632,7 @@ function ServiceClustersSection() {
   );
 }
 
-function ClusterCardBig({
-  num,
-  cluster,
-  one_liner,
-  items,
-  left,
-  top,
-  motifSize,
-  image,
-}: {
+type ClusterCardProps = {
   num: string;
   cluster: { id: string; label: string };
   one_liner: string;
@@ -650,10 +641,12 @@ function ClusterCardBig({
   top: string;
   motifSize: string;
   image?: string;
-}) {
+};
+
+function ClusterCardBig({ num, cluster, one_liner, items, left, top, motifSize, image }: ClusterCardProps) {
   return (
     <div
-      className="relative h-[clamp(420px,48vw,560px)] w-[clamp(560px,66vw,780px)] flex-none overflow-hidden rounded-3xl"
+      className="relative h-[clamp(420px,48vw,560px)] w-[85vw] flex-none overflow-hidden rounded-3xl sm:w-[clamp(560px,66vw,780px)]"
       style={{ scrollSnapAlign: "start" }}
     >
       {image ? (
@@ -662,7 +655,7 @@ function ClusterCardBig({
         <div className="absolute inset-0 bg-[linear-gradient(165deg,#021024_0%,#052659_100%)]" />
       )}
       <DiamondMotif left={left} top={top} size={motifSize} tone="paper" />
-      <div className="absolute inset-y-[10%] right-[20px] z-[2] flex w-[54%] max-w-[26rem] flex-col justify-center gap-4 rounded-3xl bg-[var(--color-paper)] p-[clamp(24px,3vw,32px)] shadow-[0_24px_64px_-24px_rgba(2,16,36,.4)]">
+      <div className="absolute inset-x-3 bottom-3 z-[2] flex max-w-[26rem] flex-col justify-center gap-4 rounded-3xl bg-[var(--color-paper)] p-[clamp(24px,3vw,32px)] shadow-[0_24px_64px_-24px_rgba(2,16,36,.4)] sm:inset-x-auto sm:inset-y-[10%] sm:right-[20px] sm:w-[54%]">
         <div className="text-[12px] font-bold tracking-[.12em] text-sage">{num}</div>
         <h3 className="font-[var(--font-heading)] text-[clamp(1.4rem,1.1rem+1.6vw,2rem)] font-semibold leading-[1.2] text-navy-darkest">
           {cluster.label}
@@ -682,30 +675,14 @@ function ClusterCardBig({
   );
 }
 
-function ClusterCardSmall({
-  num,
-  cluster,
-  one_liner,
-  items,
-  left,
-  top,
-  motifSize,
-  image,
-}: {
-  num: string;
-  cluster: { id: string; label: string };
-  one_liner: string;
-  items: { slug: string }[];
-  left: string;
-  top: string;
-  motifSize: string;
-  image?: string;
-}) {
+function ClusterCardSmall({ num, cluster, one_liner, items, left, top, motifSize, image }: ClusterCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  // Always visible on phones; revealed on hover or focus on larger screens
+  const reveal = `transition-opacity duration-200 max-sm:!opacity-100 ${isExpanded ? "opacity-100" : "opacity-0"}`;
 
   return (
     <div
-      className="relative h-[clamp(420px,48vw,560px)] w-[clamp(320px,36vw,400px)] flex-none overflow-hidden rounded-3xl"
+      className="relative h-[clamp(420px,48vw,560px)] w-[85vw] flex-none overflow-hidden rounded-3xl sm:w-[clamp(320px,36vw,400px)]"
       style={{ scrollSnapAlign: "start" }}
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
@@ -723,7 +700,7 @@ function ClusterCardSmall({
       )}
       <DiamondMotif left={left} top={top} size={motifSize} tone="paper" />
       <div
-        className="absolute z-[2] flex flex-col gap-2 overflow-hidden rounded-3xl bg-[var(--color-paper)] p-[clamp(16px,2vw,22px)] shadow-[0_24px_64px_-24px_rgba(2,16,36,.4)] transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
+        className="absolute z-[2] flex flex-col gap-2 overflow-hidden rounded-3xl bg-[var(--color-paper)] p-[clamp(16px,2vw,22px)] shadow-[0_24px_64px_-24px_rgba(2,16,36,.4)] transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] max-sm:!top-auto max-sm:!bottom-4 max-sm:!left-4 max-sm:!right-4 max-sm:!max-h-none"
         style={
           isExpanded
             ? { left: "0px", right: "0px", top: "0px", bottom: "0px" }
@@ -734,16 +711,11 @@ function ClusterCardSmall({
         <h3 className="font-[var(--font-heading)] text-[clamp(1.1rem,0.95rem+0.7vw,1.3rem)] font-semibold leading-[1.2] text-navy-darkest">
           {cluster.label}
         </h3>
-        <p
-          className="text-[14px] leading-[1.5] text-[#37424F] transition-opacity duration-200"
-          style={{ opacity: isExpanded ? 1 : 0 }}
-        >
-          {one_liner}
-        </p>
-        <div className="transition-opacity duration-200" style={{ opacity: isExpanded ? 1 : 0 }}>
+        <p className={`text-[14px] leading-[1.5] text-[#37424F] ${reveal}`}>{one_liner}</p>
+        <div className={reveal}>
           <ServiceLinks items={items} />
         </div>
-        <div className="mt-1 transition-opacity duration-200" style={{ opacity: isExpanded ? 1 : 0 }}>
+        <div className={`mt-1 ${reveal}`}>
           <Link
             href="/services"
             className="inline-flex items-center gap-1.5 rounded-full bg-olive px-[18px] py-2.5 text-[12px] font-bold text-navy-darkest transition-colors hover:bg-olive-hover"
@@ -891,7 +863,7 @@ function IndustriesSection() {
             />
           )}
 
-          <div className="grid grid-cols-2 gap-2 md:col-start-1 md:row-start-2">
+<div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:col-start-1 md:row-start-2">
             {energy && (
               <IndustryTile
                 industry={energy}
