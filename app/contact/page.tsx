@@ -50,8 +50,8 @@ export default async function ContactPage() {
 					<h1
 						className="text-[32px] md:text-[44px] text-white"
 						style={{
-							fontFamily: "'Playfair Display', serif",
-							fontWeight: 400,
+							fontFamily: "var(--font-heading)",
+							fontWeight: 600,
 						}}
 					>
 						Contact
@@ -129,8 +129,8 @@ export default async function ContactPage() {
 							<h2
 								className="text-[32px] mb-4"
 								style={{
-									fontFamily: "'Playfair Display', serif",
-									fontWeight: 400,
+									fontFamily: "var(--font-heading)",
+									fontWeight: 600,
 									color: "#021024",
 								}}
 							>
@@ -202,7 +202,7 @@ export default async function ContactPage() {
 												color: "#6B7280",
 											}}
 										>
-											Nairobi, Kenya
+											9th Floor, The Piano, Westlands, Nairobi, Kenya
 										</p>
 									</div>
 								</div>
@@ -386,8 +386,8 @@ export default async function ContactPage() {
 					<h2
 						className="text-[28px] md:text-[36px] text-white"
 						style={{
-							fontFamily: "'Playfair Display', serif",
-							fontWeight: 400,
+							fontFamily: "var(--font-heading)",
+							fontWeight: 600,
 						}}
 					>
 						Send a message
@@ -435,8 +435,8 @@ export default async function ContactPage() {
 						<h2
 							className="text-[28px] md:text-[36px]"
 							style={{
-								fontFamily: "'Playfair Display', serif",
-								fontWeight: 400,
+								fontFamily: "var(--font-heading)",
+								fontWeight: 600,
 								color: "#021024",
 							}}
 						>
@@ -465,7 +465,7 @@ export default async function ContactPage() {
 							<span
 								className="text-[36px] font-bold"
 								style={{
-									fontFamily: "'Playfair Display', serif",
+									fontFamily: "var(--font-heading)",
 									color: "rgba(84,131,179,0.25)",
 								}}
 							>
@@ -504,7 +504,7 @@ export default async function ContactPage() {
 							<span
 								className="text-[36px] font-bold"
 								style={{
-									fontFamily: "'Playfair Display', serif",
+									fontFamily: "var(--font-heading)",
 									color: "rgba(84,131,179,0.25)",
 								}}
 							>
@@ -543,7 +543,7 @@ export default async function ContactPage() {
 							<span
 								className="text-[36px] font-bold"
 								style={{
-									fontFamily: "'Playfair Display', serif",
+									fontFamily: "var(--font-heading)",
 									color: "rgba(84,131,179,0.25)",
 								}}
 							>
@@ -583,8 +583,8 @@ export default async function ContactPage() {
 							<h2
 								className="text-[28px] md:text-[36px] mb-3"
 								style={{
-									fontFamily: "'Playfair Display', serif",
-									fontWeight: 400,
+									fontFamily: "var(--font-heading)",
+									fontWeight: 600,
 									color: "#021024",
 								}}
 							>
@@ -631,8 +631,8 @@ export default async function ContactPage() {
 							<h2
 								className="text-[28px] md:text-[36px] mb-3"
 								style={{
-									fontFamily: "'Playfair Display', serif",
-									fontWeight: 400,
+									fontFamily: "var(--font-heading)",
+									fontWeight: 600,
 									color: "#021024",
 								}}
 							>
@@ -675,8 +675,8 @@ export default async function ContactPage() {
 					<h2
 						className="text-[28px] md:text-[36px] text-white"
 						style={{
-							fontFamily: "'Playfair Display', serif",
-							fontWeight: 400,
+							fontFamily: "var(--font-heading)",
+							fontWeight: 600,
 						}}
 					>
 						Closing Statement
@@ -704,8 +704,8 @@ export default async function ContactPage() {
 						<h3
 							className="text-[20px] text-white"
 							style={{
-								fontFamily: "'Playfair Display', serif",
-								fontWeight: 400,
+								fontFamily: "var(--font-heading)",
+								fontWeight: 600,
 							}}
 						>
 							Ready to begin?

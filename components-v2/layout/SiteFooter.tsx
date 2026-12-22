@@ -39,7 +39,8 @@ export default function SiteFooter() {
               transformation, and execution.
             </p>
             <p className="mt-3 font-[var(--font-body)] text-[13px] font-semibold leading-[1.6] text-[#021024]/70">
-              Nairobi, Kenya
+              Rill Singh Limited<br />
+              9th Floor, The Piano, Westlands, Nairobi, Kenya
             </p>
           </div>
 
