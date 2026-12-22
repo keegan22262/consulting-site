@@ -23,7 +23,6 @@ const INQUIRY_TOPICS = [
 	"Partnership",
 	"Media & Press",
 	"Investor Relations",
-	"Careers",
 ];
 
 /* ── Shared input styles ── */
@@ -374,37 +373,17 @@ export default function ContactForm() {
 				)}
 			</div>
 
-			{/* Row 6: Submit */}
-			<div className="mt-6">
+						{/* Row 6: Submit */}
+						<div className="mt-6">
+				<p className="mb-3 text-[12px] text-[#6B7280]">
+					By sending this message, you agree that Rill Singh may use your details to respond to your inquiry.
+				</p>
 				<button
 					type="submit"
 					disabled={isSubmitting}
-					aria-disabled={isSubmitting}
-					className="inline-flex items-center gap-2 rounded-lg border-none px-9 py-3.5 text-[13px] font-semibold uppercase tracking-[2px] text-white transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60"
-					style={{ background: "#5483B3" }}
-					onMouseEnter={(e) => {
-						if (!isSubmitting) e.currentTarget.style.background = "#052659";
-					}}
-					onMouseLeave={(e) => {
-						if (!isSubmitting) e.currentTarget.style.background = "#5483B3";
-					}}
+					className="inline-flex items-center gap-2 rounded-lg border-none px-9 py-3.5 text-[13px] font-semibold uppercase tracking-[2px] text-white transition-colors duration-300 bg-[#5483B3] hover:bg-[#052659] disabled:cursor-not-allowed disabled:opacity-60"
 				>
-					{isSubmitting ? "Sending\u2026" : "Send Message"}
-					{!isSubmitting && (
-						<svg
-							width="14"
-							height="14"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="2"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						>
-							<line x1="5" y1="12" x2="19" y2="12" />
-							<polyline points="12 5 19 12 12 19" />
-						</svg>
-					)}
+					{isSubmitting ? "Sending\u2026" : "Send Message →"}
 				</button>
 			</div>
 
