@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Set to true to show the Leadership section again
+const SHOW_LEADERSHIP: boolean = false;
+
 export default function AboutPage() {
   return (
     <main>
@@ -30,7 +33,7 @@ export default function AboutPage() {
       <InstitutionalContextSection />
       <PhilosophySection />
       <MissionClientSegmentsSection />
-      <LeadershipSection />
+      {SHOW_LEADERSHIP && <LeadershipSection />}
       <DeliveryArchitectureSection />
       <InstitutionalFootprintSection />
       <AboutCTASection />
